@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<title>Schmavis Creator Cloud</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<aside>
+  <a class="brand" href="#" data-go="home"><img src="assets/logo.svg" alt=""><div><b>Schmavis</b><span>Creator Cloud</span></div></a>
+  <button class="nv" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-6 8 6v9h-5v-6H9v6H4z"/></svg>Startseite</button>
+  <button class="nv" data-go="apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Alle Apps<span class="n" id="nAll"></span></button>
+  <button class="nv" data-go="inst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Installiert<span class="n" id="nInst"></span></button>
+  <button class="nv" data-go="upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Updates<span class="n" id="nUpd"></span></button>
+  <div class="lab cat">Kategorien</div>
+  <div class="cat" id="cats"></div>
+  <button class="nv" data-go="set" style="margin-top:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h.1a2 2 0 1 1 0 4z"/></svg>Einstellungen</button>
+  <div class="disk" style="margin-top:8px"><span id="diskT"></span><div class="bar"><i id="diskB"></i></div><span id="diskS" style="color:var(--dim)"></span></div>
+</aside>
+
+<main>
+<div class="top">
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Apps, Funktionen, Plattformen …" aria-label="Suchen" autocomplete="off"><kbd>/</kbd></label>
+  <span class="sp"></span>
+  <button class="b" id="updAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Alle aktualisieren</button>
+  <button class="b g" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>App hinzufügen</button>
+</div>
+
+<section id="home">
+  <div class="hero"><div class="slides" id="slides"></div>
+    <div class="hnav"><div class="dots" id="dots"></div><button class="b" id="prev" aria-label="Vorherige App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button><button class="b" id="next" aria-label="Nächste App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="sh"><h2>Deine Apps</h2><button data-go="inst">Alle installierten ansehen →</button></div>
+  <div class="dock" id="dock"></div>
+</section>
+
+<section id="lib">
+  <div class="sh"><h2 id="lTitle">Alle Apps</h2><span id="lSub"></span></div>
+  <div class="list" id="list"></div>
+</section>
+
+<section id="settings" hidden>
+  <div class="sh"><h2>Einstellungen</h2><span id="appVer"></span></div>
+  <div class="set">
+    <label class="opt"><div><b>Mit Windows starten</b><span>Die Creator Cloud öffnet sich beim Anmelden.</span></div><input type="checkbox" class="tg" id="sAuto"></label>
+    <label class="opt"><div><b>Beim Start nach Updates suchen</b><span>Fragt GitHub nach den neuesten Versionen deiner Apps.</span></div><input type="checkbox" class="tg" id="sUpd"></label>
+    <div class="opt"><div><b>Jetzt nach Updates suchen</b><span id="lastCheck">Liest die neuesten Releases von GitHub.</span></div><button class="b s" id="checkNow">Prüfen</button></div>
+    <div class="opt"><div><b>Speicherort</b><span id="appsDir">–</span></div></div>
+  </div>
+</section>
+<p class="note" id="modeNote" style="color:var(--dim);font-size:13px;margin-top:40px"></p>
+</main>
+</div>
+
+<div class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dName"><div class="bd" data-close></div><div class="sheet" id="sheet"></div></div>
+
+<dialog id="dlg"><form id="frm" method="dialog">
+  <h2 id="fT">App hinzufügen</h2>
+  <div class="iconpick"><div id="fPv"></div><div><label class="b s" for="fIco" style="display:inline-flex;color:var(--ink)">Logo hochladen</label><input id="fIco" type="file" accept="image/*"><div style="font-size:13px;color:var(--dim);margin-top:6px">PNG, SVG oder JPG. Ohne Logo nutzt die App ihre Initialen.</div></div></div>
+  <label>Name<input id="fN" required maxlength="40" placeholder="z. B. Lumen Studio"></label>
+  <label>GitHub-Repo (für echte Installation)<input id="fR" maxlength="100" placeholder="schmavis777-hue/Mein-Projekt" pattern="[\w.\-]+/[\w.\-]+"></label>
+  <label>Oder Link zur App<input id="fU" type="url" placeholder="https://…"></label>
+  <label>Kategorie<select id="fC"></select></label>
+  <label>Kurzbeschreibung<textarea id="fD" maxlength="180" placeholder="Was macht diese App?"></textarea></label>
+  <label>Akzentfarbe<div class="sw" id="fS"></div></label>
+  <div class="ft"><button type="button" class="b" id="fDel" hidden>Entfernen</button><button type="button" class="b" id="fX">Abbrechen</button><button class="b g" type="submit">Speichern</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
