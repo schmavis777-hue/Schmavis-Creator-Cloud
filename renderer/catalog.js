@@ -82,7 +82,7 @@
       links: [['GitHub', GH + 'Apex-Career-Game']]
     },
     {
-      id: 'glimmertief', name: 'Glimmertief', a: '#ff9a52', cat: 'games', ver: '1.0.0',
+      id: 'glimmertief', name: 'Glimmertief', a: '#ff9a52', cat: 'games', ver: '1.3.0',
       icon: 'assets/icons/glimmertief.png', shot: 'assets/shots/gt-garden.webp', plats: ['win'],
       repo: 'schmavis777-hue/Glimmerdeep', dirs: ['Glimmertief', 'glimmertief'], exe: ['Glimmertief'],
       tag: 'Ein einziger Funke genügt.',
