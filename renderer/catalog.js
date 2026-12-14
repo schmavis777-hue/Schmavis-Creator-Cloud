@@ -80,9 +80,19 @@
       feat: ['Vier Serien mit Teams, Fahrern und Aufstieg', 'Prozedurale Strecken oder echte Layouts', 'KI-Gegner, Reifenverschleiss, Wetter und Safety-Car', 'Android mit Touch-Tasten oder Neigungssteuerung'],
       stack: ['Vanilla JS', 'Canvas 2D', 'Electron', 'Android WebView'],
       links: [['GitHub', GH + 'Apex-Career-Game']]
+    },
+    {
+      id: 'glimmertief', name: 'Glimmertief', a: '#ff9a52', cat: 'games', ver: '1.0.0',
+      icon: 'assets/icons/glimmertief.png', shot: 'assets/shots/gt-garden.webp', plats: ['win'],
+      repo: 'schmavis777-hue/Glimmerdeep', dirs: ['Glimmertief', 'glimmertief'], exe: ['Glimmertief'],
+      tag: 'Ein einziger Funke genügt.',
+      desc: 'Atmosphärisches 2D-Metroidvania: Als Funke, die letzte wandernde Glut, erkundest du zwölf unterirdische Reiche, bezwingst 40 Wächter und entzündest das erloschene Urlicht neu.',
+      feat: ['12 handgezeichnete Gebiete mit rund 250 Räumen', '40 Bosse, Echohalle mit Boss-Rush und Bestzeiten', 'Sprint, Wandsprung, Doppelsprung und Lichtschlag freischalten', '24 Talismane, Händlerin, Kartografin und Kreaturenbuch', 'Grafik bis 4K, Controller, frei belegbare Tasten, Deutsch und Englisch'],
+      stack: ['Electron', 'Canvas 2D', 'Web Audio', 'Vanilla JS'],
+      links: [['GitHub', GH + 'Glimmerdeep']]
     }
   ];
-  const FEATURED = ['lumen-player', 'gamehub', 'lumen-browser', 'blockfront', 'koenigsweg', 'schmavis-client', 'apex'];
+  const FEATURED = ['lumen-player', 'gamehub', 'lumen-browser', 'blockfront', 'glimmertief', 'koenigsweg', 'schmavis-client', 'apex'];
   if (typeof module !== 'undefined' && module.exports) module.exports = { CATALOG, FEATURED };
   else root.SCC = { CATALOG, FEATURED };
 })(typeof window !== 'undefined' ? window : globalThis);

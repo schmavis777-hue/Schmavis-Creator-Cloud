@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Neues Spiel im Katalog: **Glimmertief**, ein 2D-Metroidvania mit 12 Gebieten und 40 Bossen
+
 ## 1.0.0 – 2026-12-13
 
 Erste Version.

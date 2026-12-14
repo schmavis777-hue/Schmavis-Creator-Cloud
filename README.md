@@ -28,6 +28,7 @@
 | <img src="renderer/assets/icons/blockfront.png" width="32"> | **[Blockfront](https://github.com/schmavis777-hue/Blockfront-Shooter)** | 3D-Shooter in einer Blockwelt mit Kampagne und PvP |
 | <img src="renderer/assets/icons/koenigsweg.png" width="32"> | **[Königsweg](https://github.com/schmavis777-hue/Koenigsweg-Chess-Offline)** | Schach mit 60 Bots, Eröffnungstraining und Coach |
 | <img src="renderer/assets/icons/apex.svg" width="32"> | **[Apex Career](https://github.com/schmavis777-hue/Apex-Career-Game)** | 2D-Karriere-Rennspiel von F3 bis Formel 1 |
+| <img src="renderer/assets/icons/glimmertief.png" width="32"> | **[Glimmertief](https://github.com/schmavis777-hue/Glimmerdeep)** | 2D-Metroidvania mit 12 Gebieten, 40 Bossen und Grafik bis 4K |
 
 ## Funktionen
 
